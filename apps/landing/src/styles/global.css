@@ -1,0 +1,100 @@
+/* VOCAL landing page. System fonts, no external files. Light and dark follow the device. */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #4a4a4a;
+  --accent: #0b5d4f;
+  --on-accent: #ffffff;
+  --line: #c9c9c9;
+  --focus: #1a1a1a;
+  --field: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #f2f2f2;
+    --muted: #c4c4c4;
+    --accent: #7fd1bf;
+    --on-accent: #0b1f1b;
+    --line: #5a5a5a;
+    --focus: #f2f2f2;
+    --field: #1c1c1c;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 0.15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem;
+  background: var(--bg); color: var(--text); padding: 0.75rem 1rem; border: 2px solid var(--focus);
+  z-index: 10;
+}
+.skip-link:focus { top: 0.5rem; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2rem; margin: 2rem 0 1rem; }
+h2 { font-size: 1.4rem; margin: 2rem 0 0.5rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: 0.4rem; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.brand { font-weight: 700; font-size: 1.3rem; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+.nav-list, .footer-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; align-items: center; }
+.nav-list li, .footer-list li { margin: 0; }
+.nav-list a:not(.button), .footer-list a { display: inline-block; padding: 0.5rem 0; min-height: 2.75rem; line-height: 1.7; }
+a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 0.18em; }
+
+.button {
+  display: inline-block; min-height: 2.75rem; padding: 0.55rem 1.25rem;
+  background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent);
+  border-radius: 0.4rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.button:hover { text-decoration: underline; }
+.button.secondary { background: transparent; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.hero h1 { font-size: 2.4rem; margin-top: 2.5rem; }
+.lede { font-size: 1.3rem; }
+
+main { padding-bottom: 3rem; min-height: 60vh; }
+.prose { max-width: 40rem; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1rem 0 2rem; color: var(--muted); }
+.footer-list a { color: var(--muted); }
+
+.form fieldset { border: 1px solid var(--line); border-radius: 0.4rem; padding: 1rem 1rem 0.5rem; margin: 2rem 0 0; max-width: 40rem; }
+.form legend { font-weight: 700; padding: 0 0.4rem; }
+.form fieldset.group { margin: 0 0 1rem; padding: 0.5rem 1rem; }
+.field { margin: 0 0 1rem; }
+.field label:not(.check) { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.hint { font-weight: 400; color: var(--muted); }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; min-height: 2.75rem; padding: 0.5rem 0.65rem; font: inherit;
+  color: var(--text); background: var(--field); border: 2px solid var(--muted); border-radius: 0.3rem;
+}
+.check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin-bottom: 0.4rem; }
+.check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; flex: none; accent-color: var(--accent); }
+fieldset[disabled] { opacity: 0.75; }
+
+@media (max-width: 30rem) {
+  h1 { font-size: 1.7rem; }
+  .hero h1 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media print { .site-header nav, .skip-link, .actions { display: none; } a { color: inherit; } }

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import { useUi } from '../i18n';
+import { locales, localeCodes } from '../i18n/locales.mjs';
+import '../styles/global.css';
+
+interface Props {
+  locale: string;
+  title: string;
+  description: string;
+  slug: string;
+}
+const { locale, title, description, slug } = Astro.props;
+const ui = useUi(locale);
+const meta = locales[locale as keyof typeof locales];
+
+const entries = (await getCollection('pages'))
+  .filter((e) => e.id.startsWith(`${locale}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+const toSlug = (id: string) => id.split('/').slice(1).join('/');
+const href = (s: string) => (s === 'index' ? `/${locale}/` : `/${locale}/${s}/`);
+const main = entries.filter((e) => e.data.section === 'main');
+const footer = entries.filter((e) => e.data.section === 'footer');
+const current = href(slug);
+const pageTitle = slug === 'index' ? title : `${title} – ${ui.siteName}`;
+---
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skipLink}</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={href('index')}>{ui.siteName}</a>
+        <nav aria-label={ui.mainNavLabel}>
+          <ul class="nav-list">
+            {main.map((e) => (
+              <li>
+                <a href={href(toSlug(e.id))} aria-current={href(toSlug(e.id)) === current ? 'page' : undefined}>
+                  {e.data.title}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="button" href={href(ui.volunteerSlug)} aria-current={href(ui.volunteerSlug) === current ? 'page' : undefined}>{ui.volunteerCta}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label={ui.footerNavLabel}>
+          <ul class="footer-list">
+            {footer.map((e) => (
+              <li>
+                <a href={href(toSlug(e.id))} aria-current={href(toSlug(e.id)) === current ? 'page' : undefined}>
+                  {e.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {localeCodes.length > 1 && (
+          <nav aria-label={ui.languageSwitchLabel}>
+            <ul class="footer-list">
+              {localeCodes.map((code) => (
+                <li>
+                  <a href={`/${code}/`} lang={locales[code as keyof typeof locales].htmlLang}>
+                    {locales[code as keyof typeof locales].label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

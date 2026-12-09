@@ -1,0 +1,20 @@
+{
+  "name": "vocal-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Static landing page for VOCAL. No backend, cookies, analytics or third-party scripts.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

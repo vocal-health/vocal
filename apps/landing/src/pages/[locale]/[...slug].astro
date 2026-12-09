@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import VolunteerForm from '../../components/VolunteerForm.astro';
+import { useUi } from '../../i18n';
+import { fillTokens } from '../../site.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return entries.map((entry) => {
+    const [locale, ...rest] = entry.id.split('/');
+    const slug = rest.join('/');
+    return {
+      params: { locale, slug: slug === 'index' ? undefined : slug },
+      props: { entry, locale, slug },
+    };
+  });
+}
+
+const { entry, locale, slug } = Astro.props;
+if (!entry.rendered) throw new Error(`No rendered Markdown for ${entry.id}`);
+const html = fillTokens(entry.rendered.html);
+const ui = useUi(locale);
+const { title, description, metaTitle, template } = entry.data;
+---
+<Base locale={locale} title={metaTitle ?? title} description={description} slug={slug}>
+  {template === 'home' ? (
+    <section class="hero">
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="actions">
+        <a class="button" href={`/${locale}/${ui.volunteerSlug}/`}>{ui.volunteerCta}</a>
+        <a class="button secondary" href={`/${locale}/${ui.howSlug}/`}>{ui.homeHowLink}</a>
+      </p>
+    </section>
+  ) : (
+    <h1>{title}</h1>
+  )}
+  <div class="prose" set:html={html} />
+  {template === 'volunteer' && <VolunteerForm form={ui.form} />}
+</Base>

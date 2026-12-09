@@ -26,7 +26,7 @@ jobs:
       - name: Build landing page if present
         run: |
           if [ -f apps/landing/package.json ]; then
-            cd apps/landing && npm ci && npm run build
+            cd apps/landing && npm ci && npm run build && npm run verify
           else
             echo "apps/landing not added yet; skipping"
           fi

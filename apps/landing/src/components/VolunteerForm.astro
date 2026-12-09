@@ -1,0 +1,66 @@
+---
+import { interestEndpoint } from '../site.mjs';
+
+interface Props {
+  form: {
+    legend: string; closed: string; required: string; optional: string;
+    name: string; email: string; role: string; rolePlaceholder: string; roles: string[];
+    languages: string; languageOptions: string[]; country: string; note: string;
+    consent: string; send: string;
+  };
+}
+const { form } = Astro.props;
+const open = interestEndpoint !== '';
+---
+<form class="form" method="post" action={open ? interestEndpoint : undefined}>
+  <fieldset disabled={!open}>
+    <legend>{form.legend}</legend>
+    {!open && <p role="status">{form.closed}</p>}
+
+    <p class="field">
+      <label for="f-name">{form.name} <span class="hint">{form.required}</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+    </p>
+
+    <p class="field">
+      <label for="f-email">{form.email} <span class="hint">{form.required}</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+    </p>
+
+    <p class="field">
+      <label for="f-role">{form.role} <span class="hint">{form.required}</span></label>
+      <select id="f-role" name="role" required>
+        <option value="">{form.rolePlaceholder}</option>
+        {form.roles.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </p>
+
+    <fieldset class="field group">
+      <legend>{form.languages}</legend>
+      {form.languageOptions.map((l, i) => (
+        <label class="check">
+          <input type="checkbox" name="languages" value={l} id={`f-lang-${i}`} /> {l}
+        </label>
+      ))}
+    </fieldset>
+
+    <p class="field">
+      <label for="f-country">{form.country} <span class="hint">{form.required}</span></label>
+      <input id="f-country" name="country" type="text" autocomplete="country-name" required maxlength="80" />
+    </p>
+
+    <p class="field">
+      <label for="f-note">{form.note} <span class="hint">{form.optional}</span></label>
+      <textarea id="f-note" name="note" rows="3" maxlength="300"></textarea>
+    </p>
+
+    <p class="field">
+      <label class="check">
+        <input type="checkbox" name="consent" value="yes" required /> {form.consent}
+        <span class="hint">{form.required}</span>
+      </label>
+    </p>
+
+    <p><button class="button" type="submit">{form.send}</button></p>
+  </fieldset>
+</form>

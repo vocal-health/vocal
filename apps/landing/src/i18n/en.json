@@ -1,0 +1,36 @@
+{
+  "siteName": "VOCAL",
+  "skipLink": "Skip to main content",
+  "mainNavLabel": "Main",
+  "footerNavLabel": "About this site",
+  "volunteerCta": "Volunteer",
+  "volunteerSlug": "volunteer",
+  "homeHowLink": "How it works",
+  "howSlug": "how-it-works",
+  "languageSwitchLabel": "Language",
+  "form": {
+    "legend": "Volunteer sign-up",
+    "closed": "Sign-up is not open yet.",
+    "required": "(required)",
+    "optional": "(optional)",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "rolePlaceholder": "Choose a role",
+    "roles": [
+      "Clinician",
+      "Medical, nursing or midwifery student",
+      "Linguist",
+      "Native speaker",
+      "Developer or designer",
+      "Community contact",
+      "Other"
+    ],
+    "languages": "Languages you speak",
+    "languageOptions": ["Wolof", "Fula", "Mandinka", "English", "French", "Other"],
+    "country": "Country",
+    "note": "One sentence about you",
+    "consent": "I have read the data protection notice and I agree that MB Jallow stores my details to contact me about VOCAL. I can withdraw at any time.",
+    "send": "Send"
+  }
+}
